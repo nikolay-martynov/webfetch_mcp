@@ -190,7 +190,9 @@ def _build_ssl_context(
     if ca_bundle is None and min_version is None:
         return True  # use httpx default (system trust store, no version pin)
 
-    ctx = ssl.create_default_context(cafile=ca_bundle)
+    ctx = ssl.create_default_context()
+    if ca_bundle:
+        ctx.load_verify_locations(cafile=ca_bundle)
 
     if min_version == "1.2":
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
